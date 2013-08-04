@@ -1,6 +1,4 @@
-Just like any other data you might keep in RavenDB, you can build indexes to query your data.
-
-You can use RavenDB's LINQ API as normal.  This will work with both static and dynamic indexes. For example:
+Just like any other data you might keep in RavenDB, you can build indexes to query your data.  You can use RavenDB's LINQ API as normal, and it will work with both static and dynamic indexes. For example:
 
 ```csharp
 Instant now = SystemClock.Instance.Now;
