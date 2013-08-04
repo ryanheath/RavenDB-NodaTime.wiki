@@ -12,7 +12,7 @@ One of the main benefits of using this library is that you can do away with the 
  - While the BCL offers the `TimeSpan` class, that is intended to represent a *duration* of time.
  - For example, a value representing "3 days and 20 hours" can be stored in a `TimeSpan`, but would be inappropriate if you're talking about the time of day!  `LocalTime` is much more appropriate.
 - If you do need a duration, Noda Time has a separate `Duration` type for storing a precise elapsed amount of time.
-- It also has a separate `Period` type which is *calendar-based*.  It stores values such as "3 months" or "4 years and 3 weeks", and uses standardized [ISO8601 formatting](http://en.wikipedia.org/wiki/ISO_8601#Durations) such as `"P4Y3W"`.  There is no equivalent in the .Net BCL.
+- It also has a separate `Period` type which is *calendar-based*.  It stores values such as "4 years, 3 months, and 2 weeks", and uses standardized [ISO8601 formatting](http://en.wikipedia.org/wiki/ISO_8601#Durations) such as `"P4Y3M2W"`.  There is no equivalent in the .Net BCL.
 
 ### Disadvantages
 - You will have to take a dependency on `NodaTime.dll` from your domain classes.
