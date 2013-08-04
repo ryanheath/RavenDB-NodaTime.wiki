@@ -30,7 +30,7 @@ When using it in a dynamic query, you will need to use `.ToInstant()`.  Example:
 ```csharp
 ZonedDateTime zdt = // ... your ZonedDateTime instance
 var results = session.Query<Foo>()
-                     .Where(x => x.MyZonedDateTime.ToInstant() == zdt.ToInstant());
+                .Where(x => x.MyZonedDateTime.ToInstant() == zdt.ToInstant());
 ```
 
 In a static index, you can offer more control by directly mapping the `OffsetDateTime` portion:
