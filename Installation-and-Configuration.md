@@ -19,9 +19,18 @@ Or simply find the [RavenDB.Client.NodaTime](https://www.nuget.org/packages/Rave
 
 ### Configuration
 
-You need to add a single line to your code, right after the initialization call.
+First, import the following namespaces:
 
-    documentStore.Initialize();            // you should already have this
-    documentStore.ConfigureForNodaTime();  // add this single line
+```csharp
+using NodaTime;
+using Raven.Client.NodaTime;
+```
+
+Now add a single line to your code, right after the RavenDB initialization call.
+
+```csharp
+documentStore.Initialize();            // you should already have this
+documentStore.ConfigureForNodaTime();  // add this single line
+```
 
 You can now use Noda Time types and they should be understood by the RavenDB client.
