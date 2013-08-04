@@ -4,6 +4,7 @@ This is a client-side extension only. **It does not operate within the RavenDB s
 - You can use most Noda Time types in index definitions, but they will be treated as their non-Noda equivalents when RavenDB executes the index.
   - For example, a `Duration` will be treated as if it were a `TimeSpan`.
   - An `Instant` will be treated as if it were a `DateTime` with `Utc` kind.
+  - A `LocalDateTime` will be treated as if it were a `DateTime` with `Unspecified` kind.
 - This means that you cannot execute any methods or traverse any properties from within the index.
 
 ### Time Zone Conversions
