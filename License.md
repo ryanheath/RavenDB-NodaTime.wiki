@@ -1,6 +1,6 @@
 This library, RavenDB-NodaTime, is provided under the MIT license, as shown below.  
-- RavenDB is licensed separately.  See http://ravendb.net/licensing
-- Noda Time is also licensed separately.  See https://noda-time.googlecode.com/hg/LICENSE.txt
+- RavenDB is [licensed separately](http://ravendb.net/licensing).
+- Noda Time is also [licensed separately](https://noda-time.googlecode.com/hg/LICENSE.txt).
 
 The MIT License (MIT)
 
