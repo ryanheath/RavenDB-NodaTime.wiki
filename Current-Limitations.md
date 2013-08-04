@@ -13,7 +13,7 @@ Because it's not available on the Server, you cannot use the Noda Time `DateTime
 Map = salesOrders =>
     from salesOrder in salesOrders
     select new {
-        Date = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(salesOrder.OrderPlaced,
+        Date = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(salesOrder.OrderPlacedUTC,
                                                           "Eastern Standard Time").Date,
         Total = salesOrder.Total
     }
