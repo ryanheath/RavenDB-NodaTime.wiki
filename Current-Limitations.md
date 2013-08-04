@@ -5,7 +5,7 @@ This is a client-side extension only. **It does not operate within the RavenDB s
   - An `Instant` will be treated as if it were a `DateTime` with `Utc` kind.
   - `LocalDateTime` and `LocalDate` types will be treated as if they were a `DateTime` with `Unspecified` kind.
   - `LocalTime`, `Duration`, and `Offset` will be treated as if they were a `TimeSpan`.
-- This means that you cannot execute any methods or traverse any properties from within the index.
+- This means that you cannot execute any methods or traverse any properties of Noda Time types from within the index.
 
 ### Time Zone Conversions
 Because it's not available on the Server, you cannot use the Noda Time `DateTimeZone` class in an index.  However, you *can* use the BCL `TimeZoneInfo` class if necessary.  For example:
