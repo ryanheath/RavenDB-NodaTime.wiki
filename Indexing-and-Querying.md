@@ -35,11 +35,12 @@ var results = session.Query<Foo>().Where(x => x.MyZonedDateTime.ToInstant() == z
 In a static index, you can offer more control by directly mapping the `OffsetDateTime` portion:
 
 ```csharp
-Map = foos => from foo in foos
-              select new
-              {
-                MyZonedDateTime = AsDocument(foo)["MyZonedDateTime"].Value<DateTimeOffset>("OffsetDateTime")
-              };
+Map = foos =>
+    from foo in foos
+    select new
+    {
+      MyZonedDateTime = AsDocument(foo)["MyZonedDateTime"].Value<DateTimeOffset>("OffsetDateTime")
+    };
 ```
 
 Now when you query, you do not need to call `.ToInstant()`:
