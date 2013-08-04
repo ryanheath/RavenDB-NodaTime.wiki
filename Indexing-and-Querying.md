@@ -14,8 +14,8 @@ Please review the list of [[Current Limitations]].
 
 ### Special Handling of `ZonedDateTime`
 
-The `ZonedDateTime` class is persisted into RavenDB as a JSON compound structure.  For example:
-
+The `ZonedDateTime` class is persisted into RavenDB as a JSON compound structure.
+For example:
 ```json
 {
   "MyZonedDateTime" : {
