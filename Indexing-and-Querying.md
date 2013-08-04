@@ -29,7 +29,8 @@ When using it in a dynamic query, you will need to use `.ToInstant()`.  Example:
 
 ```csharp
 ZonedDateTime zdt = // ... your ZonedDateTime instance
-var results = session.Query<Foo>().Where(x => x.MyZonedDateTime.ToInstant() == zdt.ToInstant());
+var results = session.Query<Foo>()
+                     .Where(x => x.MyZonedDateTime.ToInstant() == zdt.ToInstant());
 ```
 
 In a static index, you can offer more control by directly mapping the `OffsetDateTime` portion:
@@ -39,7 +40,8 @@ Map = foos =>
     from foo in foos
     select new
     {
-      MyZonedDateTime = AsDocument(foo)["MyZonedDateTime"].Value<DateTimeOffset>("OffsetDateTime")
+      MyZonedDateTime = AsDocument(foo)["MyZonedDateTime"]
+                            .Value<DateTimeOffset>("OffsetDateTime")
     };
 ```
 
@@ -47,7 +49,8 @@ Now when you query, you do not need to call `.ToInstant()`:
 
 ```csharp
 ZonedDateTime zdt = // ... your ZonedDateTime instance
-var results = session.Query<Foo, FooIndex>().Where(x => x.MyZonedDateTime == zdt);
+var results = session.Query<Foo, FooIndex>()
+                     .Where(x => x.MyZonedDateTime == zdt);
 ```
 
 You can find examples of both of these in [the unit tests](https://github.com/mj1856/RavenDB-NodaTime/blob/master/Raven.Client.NodaTime.Tests/NodaZonedDateTimeTests.cs)
