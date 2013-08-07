@@ -6,7 +6,6 @@
 
 #### Usage
 
-[[Current Limitations]]  
 [[Usage in Domain Entities]]  
 [[Indexing and Querying]]  
 
