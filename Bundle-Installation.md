@@ -1,6 +1,6 @@
 While most of the Noda Time functionality is provided by the `Raven.Client.NodaTime` assembly, you may find that you want to use some of Noda Time's functionality from within a static index definition  (See [[Indexing and Querying]]).  In order to do so, Noda Time also needs to be recognized by the RavenDB Server.  This is accomplished using a server-side bundle.
 
-**NOTE:** If you do not plan to use Noda Time *functions* in a static index definition, there is no advantage to installing this bundle.  The client will work just fine without it.
+**NOTE:** If you do not plan to use Noda Time *functionality* in a static index definition, there is no advantage to installing this bundle.  The client will work just fine without it.
 
 ### Nuget Installation
 
