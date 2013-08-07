@@ -1,0 +1,29 @@
+While most of the Noda Time functionality is provided by the `Raven.Client.NodaTime` assembly, you may find that you want to use some of Noda Time's functionality from within a static index definition  (See [[Indexing and Querying]]).  In order to do so, Noda Time also needs to be recognized by the RavenDB Server.  This is accomplished using a server-side bundle.
+
+### Nuget Installation
+
+If you are running RavenDB in embedded mode, the easiest way to install this library is with [NuGet](https://www.nuget.org/).
+
+Using the Package Manager Console in visual studio:
+
+    PM> Install-Package RavenDB.Bundles.NodaTime
+
+Or simply find the [RavenDB.Bundles.NodaTime](https://www.nuget.org/packages/RavenDB.Bundles.NodaTime) package in the NuGet Package Manager GUI and add it to your project.
+
+### Manual Installation
+
+If you are running RavenDB in server mode, then you will need to install the bundle manually.
+
+- Download the release from [here](https://github.com/mj1856/RavenDB-NodaTime/releases).
+- Extract the zip file, and copy from the `Net40\Server` directory.
+- Copy `Raven.Bundles.NodaTime.dll` to your RavenDB `plugins` folder.
+- Also copy `NodaTime.dll` from your project to the RavenDB `plugins` folder.
+
+### Configuration
+
+If you are running RavenDB in server mode, there is no additional configuration.  This bundle does not perform any direct action on your documents, so it does not need to be registered in any way.
+
+If you are running RavenDB in embedded mode, you will need to add a reference to the bundle in your assembly catalog:
+```csharp
+configuration.Catalog.Catalogs.Add(new AssemblyCatalog(typeof(NodaTimeCompilationExtension).Assembly));
+```
