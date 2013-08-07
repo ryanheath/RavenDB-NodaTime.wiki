@@ -3,6 +3,7 @@
 [[Home]]  
 [[Requirements]]  
 [[Installation and Configuration]]  
+[[Bundle Installation]]  
 
 #### Usage
 
