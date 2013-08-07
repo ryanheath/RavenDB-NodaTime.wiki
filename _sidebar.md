@@ -9,6 +9,7 @@
 
 [[Usage in Domain Entities]]  
 [[Indexing and Querying]]  
+[[Special Handling of ZonedDateTime]]  
 
 #### Misc
 
