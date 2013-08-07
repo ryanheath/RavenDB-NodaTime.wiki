@@ -23,7 +23,7 @@ Map = foos =>  from foo in foos
 ```
 While the `Instant` type does have an `.InZone()` method, it will not be found when the RavenDB server attempts to execute the index.  This is because the *server* sees the `MyInstant` property as a `DateTime`, not as an `Instant`.
 
-To work around this, a bundle has been developed that gives RavenDB access to the Noda Time types.  After installing the bundle (see [[Bundle Installation]]), you can use the methods on the `NodaTimeField` class to give you full access to the Noda Time functionality from within your index.  For example, here is how can convert an instant to several different time zones:
+To work around this, a bundle has been developed that gives RavenDB access to the Noda Time types.  After installing the bundle (see [[Bundle Installation]]), you can get full access to the Noda Time functionality from within your index.  But first you must use an extension method to tell RavenDB what input type you have.  For example, here is how can convert an instant to several different time zones:
 
 ```csharp
 public class Foo_ByDate_MultiZone : AbstractIndexCreationTask<Foo, Result>
@@ -33,18 +33,24 @@ public class Foo_ByDate_MultiZone : AbstractIndexCreationTask<Foo, Result>
         Map = foos =>
               from foo in foos
               let zones = DateTimeZoneProviders.Tzdb
-              let instant = NodaTimeField.AsInstant(foo.Instant)
+              let instant = foo.Instant.AsInstant()
               select new
               {
                   foo.Instant,
-                  DateTimePacific = NodaTimeField.Resolve(instant.InZone(zones["America/Los_Angeles"]).LocalDateTime),
-                  DateTimeMountain = NodaTimeField.Resolve(instant.InZone(zones["America/Denver"]).LocalDateTime),
-                  DateTimeCentral = NodaTimeField.Resolve(instant.InZone(zones["America/Chicago"]).LocalDateTime),
-                  DateTimeEastern = NodaTimeField.Resolve(instant.InZone(zones["America/New_York"]).LocalDateTime),
+                  DateTimePacific = instant.InZone(zones["America/Los_Angeles"]).LocalDateTime.Resolve(),
+                  DateTimeMountain = instant.InZone(zones["America/Denver"]).LocalDateTime.Resolve(),
+                  DateTimeCentral = instant.InZone(zones["America/Chicago"]).LocalDateTime.Resolve(),
+                  DateTimeEastern = instant.InZone(zones["America/New_York"]).LocalDateTime.Resolve(),
               };
         StoreAllFields(FieldStorage.Yes);
     }
 }
 ```
 
-In the above example, we first use the `NodaTimeField.AsInstant()` method to ensure that the property is treated as an `Instant`.  Then we later use the `NodaTimeField.Resolve()` method to translate the output of our conversion from a `LocalDateTime` back to a `DateTime` that RavenDB can work with.
+In the above example, we first use the `.AsInstant()` method to ensure that the property is treated as an `Instant`.  Then we later use the `.Resolve()` method to translate the output of our conversion from a `LocalDateTime` back to a `DateTime` that RavenDB can work with.
+
+Both of these extension methods, and others you may need, are found in the `NodaTimeField` class.  You can gain access to them by importing the following namespace:
+
+```csharp
+using Raven.Client.Indexes;
+```
