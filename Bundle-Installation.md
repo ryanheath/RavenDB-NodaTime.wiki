@@ -25,5 +25,7 @@ If you are running RavenDB in server mode, there is no additional configuration.
 
 If you are running RavenDB in embedded mode, you will need to add a reference to the bundle in your assembly catalog:
 ```csharp
-configuration.Catalog.Catalogs.Add(new AssemblyCatalog(typeof(NodaTimeCompilationExtension).Assembly));
+configuration.Catalog.Catalogs.Add(
+        new AssemblyCatalog(typeof(NodaTimeCompilationExtension).Assembly)
+        );
 ```
