@@ -23,7 +23,7 @@ Map = foos =>  from foo in foos
 ```
 While the `Instant` type does have an `.InZone()` method, it will not be found when the RavenDB server attempts to execute the index.  This is because the *server* sees the `MyInstant` property as a `DateTime`, not as an `Instant`.
 
-To work around this, a bundle has been developed that gives RavenDB access to the Noda Time types.  After installing the bundle, you can use the methods on the `NodaTimeField` class to give you full access to the Noda Time functionality from within your index.  For example, here is how can convert an instant to several different time zones:
+To work around this, a bundle has been developed that gives RavenDB access to the Noda Time types.  After installing the bundle (see [[Bundle Installation]]), you can use the methods on the `NodaTimeField` class to give you full access to the Noda Time functionality from within your index.  For example, here is how can convert an instant to several different time zones:
 
 ```csharp
 public class Foo_ByDate_MultiZone : AbstractIndexCreationTask<Foo, Result>
