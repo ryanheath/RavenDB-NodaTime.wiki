@@ -24,7 +24,8 @@ Map = foos =>
     from foo in foos
     select new
     {
-      MyZonedDateTime = foo.MyZonedDateTime.AsZonedDateTime().ToOffsetDateTime().Resolve()
+      MyZonedDateTime = foo.MyZonedDateTime.AsZonedDateTime()
+                           .ToOffsetDateTime().Resolve()
     };
 ```
 
