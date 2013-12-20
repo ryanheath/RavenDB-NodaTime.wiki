@@ -18,5 +18,6 @@ One of the main benefits of using this library is that you can do away with the 
 - You will have to take a dependency on `NodaTime.dll` from your domain classes.
 - You will need to take the time to learn the Noda Time API.
 - You may need to convince others in your organization why this is important.  These articles may help:
- - [What's Wrong with DateTime Anyway?](http://noda-time.blogspot.com/2011/08/what-wrong-with-datetime-anyway.html)
- - [The Case Against DateTime.Now](http://codeofmatt.com/2013/04/25/the-case-against-datetime-now/)
+ - [What's Wrong with DateTime Anyway? by Jon Skeet](http://noda-time.blogspot.com/2011/08/what-wrong-with-datetime-anyway.html)
+ - [The Case Against DateTime.Now, by Matt Johnson](http://codeofmatt.com/2013/04/25/the-case-against-datetime-now/)
+ - [The Working Programmer (MSDN Magazine article), by Ted Neward](http://msdn.microsoft.com/en-us/magazine/jj991981.aspx)
