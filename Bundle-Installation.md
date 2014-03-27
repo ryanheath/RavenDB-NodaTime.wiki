@@ -12,6 +12,8 @@ Using the Package Manager Console in visual studio:
 
 Or simply find the [RavenDB.Bundles.NodaTime](https://www.nuget.org/packages/RavenDB.Bundles.NodaTime) package in the NuGet Package Manager GUI and add it to your project.
 
+Then continue with the instructions for configuration at the bottom of this page.
+
 ### Manual Installation
 
 If you are running RavenDB in server mode, then you will need to install the bundle manually.
