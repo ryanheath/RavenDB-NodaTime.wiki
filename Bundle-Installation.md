@@ -19,10 +19,10 @@ Then continue with the instructions for configuration at the bottom of this page
 If you are running RavenDB in server mode, then you will need to install the bundle manually.
 
 - Download the release from [here](https://github.com/mj1856/RavenDB-NodaTime/releases).
-- Extract the zip file, and copy from the `Net40\Server` directory.
+- Extract the zip file, and copy from the `Server` directory.
 - Copy `Raven.Bundles.NodaTime.dll` to your RavenDB `plugins` folder.
 - Also copy `NodaTime.dll` from your project to the RavenDB `plugins` folder.
-- If you are running Noda Time 1.0, then you are all set.  If you are running a newer version, you'll need to add a binding redirect to the `Raven.Server.exe.config` file, such as the following:
+- If you are running Noda Time 1.2.0, then you are all set.  If you are running a different version, you may need to add a binding redirect to the `Raven.Server.exe.config` file, such as the following:
 
 ```xml
       <dependentAssembly>
