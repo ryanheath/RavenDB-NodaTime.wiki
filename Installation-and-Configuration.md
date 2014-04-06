@@ -11,7 +11,7 @@ Or simply find the [RavenDB.Client.NodaTime](https://www.nuget.org/packages/Rave
 ### Manual Installation
 
 - Download the release from [here](https://github.com/mj1856/RavenDB-NodaTime/releases).
-- Extract the zip file, and copy from either the `Net40\Client` directory or the `Net45\Client` directory, depending on which version of the .Net Framework you are using.
+- Extract the zip file, and copy from the `Client` directory.
 - Add a reference to the `.dll` file in your project in Visual Studio.
 - The `.dll` is required to be deployed with your application.
 - The `.xml` and `.pdb` files will support Intellisense and debugging during development.
