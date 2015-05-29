@@ -22,12 +22,12 @@ If you are running RavenDB in server mode, then you will need to install the bun
 - Extract the zip file, and copy from the `Server` directory.
 - Copy `Raven.Bundles.NodaTime.dll` to your RavenDB `plugins` folder.
 - Also copy `NodaTime.dll` from your project to the RavenDB `plugins` folder.
-- If you are running Noda Time 1.2.0, then you are all set.  If you are running a different version, you may need to add a binding redirect to the `Raven.Server.exe.config` file, such as the following:
+- If you are running Noda Time 1.3.0, then you are all set.  If you are running a different version, you may need to add a binding redirect to the `Raven.Server.exe.config` file, such as the following:
 
 ```xml
       <dependentAssembly>
         <assemblyIdentity name="NodaTime" publicKeyToken="4226afe0d9b296d1" culture="neutral" />
-        <bindingRedirect oldVersion="0.0.0.0-1.2.0.0" newVersion="1.2.0.0" />
+        <bindingRedirect oldVersion="0.0.0.0-1.3.1.0" newVersion="1.3.1.0" />
       </dependentAssembly>
 ```
 
@@ -47,7 +47,7 @@ Put it inside the `/configuration/runtime/assemblyBinding` node.  For example, i
       <probing privatePath="Analyzers;Plugins"/>
       <dependentAssembly>
         <assemblyIdentity name="NodaTime" publicKeyToken="4226afe0d9b296d1" culture="neutral" />
-        <bindingRedirect oldVersion="0.0.0.0-1.2.0.0" newVersion="1.2.0.0" />
+        <bindingRedirect oldVersion="0.0.0.0-1.3.1.0" newVersion="1.3.1.0" />
       </dependentAssembly>
     </assemblyBinding>
   </runtime>
