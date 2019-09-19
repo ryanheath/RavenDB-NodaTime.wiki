@@ -29,8 +29,8 @@ using Raven.Client.NodaTime;
 Now add a single line to your code, right after the RavenDB initialization call.
 
 ```csharp
+documentStore.ConfigureForNodaTime();  // insert this single line
 documentStore.Initialize();            // you should already have this
-documentStore.ConfigureForNodaTime();  // add this single line
 ```
 
 You can now use Noda Time types and they should be understood by the RavenDB client.
