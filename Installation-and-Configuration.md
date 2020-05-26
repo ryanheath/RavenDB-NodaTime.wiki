@@ -1,6 +1,6 @@
 ### Nuget Installation
 
-The easiest way to install this library is with [NuGet](https://www.nuget.org/).
+The easiest way to install this library is with [NuGet](https://www.nuget.org/packages/RavenDB.Client.NodaTime/).
 
 Using the Package Manager Console in visual studio:
 
